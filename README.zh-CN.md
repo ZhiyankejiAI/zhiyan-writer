@@ -1,35 +1,58 @@
 # Zhiyan Writer
 
-[English](README.md) · [下载 ZIP](https://github.com/ZhiyankejiAI/zhiyan-writer/archive/refs/heads/main.zip) · [写作规则](chinese-writing-director/SKILL.md) · [MIT](LICENSE)
+[English](README.md) · [通用指令](Prompt.txt) · [下载写作指南](https://github.com/ZhiyankejiAI/zhiyan-writer/raw/refs/heads/main/Zhiyan-Writer.txt) · [下载技能包](https://github.com/ZhiyankejiAI/zhiyan-writer/raw/refs/heads/main/chinese-writing-director.zip) · [MIT](LICENSE)
 
-这是一款给 Codex 用的中文写作 Skill。文案读起来太硬、对白像背台词，或者一段口述不知道怎么落笔，都可以把原稿贴给它试试。
+用你平时聊天的 AI 就能试。可以改中文文案、短剧对白、口播、工作总结和 PPT 标题。下面三种方法选一种就够了。
 
-## 怎么安装
+## 直接在聊天框里用
 
-把下面这句话发给 Codex。
+如果你平时用豆包、DeepSeek、Kimi、通义、ChatGPT 或其他能读中文指令的助手，打开 [通用指令](Prompt.txt)，复制全文，粘进聊天框。再接着写你要做什么，贴上原稿，一起发出去。
 
-```text
-请从 https://github.com/ZhiyankejiAI/zhiyan-writer 安装 chinese-writing-director 目录里的 Skill。已有同名版本的话，请先保留原版，替换前问我。
-```
-
-安装后新开一个会话。列表里显示的名字是 **Zhiyan Writer**，输入 `$chinese-writing-director` 就能调用。
-
-## 第一次怎么用
-
-复制下面这段试试。换成自己的原稿时，顺手说一句准备发给谁看、哪些信息不能改。
+例如，可以在指令后面接这一段。
 
 ```text
-$chinese-writing-director 这段通知要发到读者群。写得自然些，日期和时间别动，只给改好的版本。
+这段通知发到读者群。保留日期和时间，写得自然些，只给成稿。
 
 因本馆将于周三上午开展设备检修工作，届时将暂停对外开放，
 并于当日下午两点恢复正常开放。
 ```
 
-比如可以改成这样。
+可能得到这样的改稿。
 
 > 周三上午馆里要检修设备，暂停开放。下午两点照常开馆。
 
-如果只想看看哪里别扭，加一句“先指出问题，别改原文”。涉及客户或家人的内容，贴稿前记得隐去姓名和联系方式。
+只想听意见，就说“先指出哪儿别扭，别改原文”。普通聊天不用输入美元符号和技能名。换一个新会话，必要时重新粘贴。不同模型的效果会有差别。
+
+## 作为附件使用
+
+如果你的 AI 能读 TXT 文件，可以[下载单文件写作指南](https://github.com/ZhiyankejiAI/zhiyan-writer/raw/refs/heads/main/Zhiyan-Writer.txt)。如果链接显示全文，就把它另存为 UTF-8 的 TXT 文件。在聊天框里上传这份指南，再贴原稿和要求。
+
+```text
+请按附件里的 Zhiyan Writer 写作指南改下面这段口播。
+保留我平时说话的口气，别给我编经历。只发改好的稿子。
+```
+
+这份指南包含 10 篇写作参考、4 组改稿示例和评审量表。附件读不全时用上面的短指令。普通聊天和附件都不会自动安装插件，也不会执行仓库里的 Python 校对脚本。发稿前请隐去客户信息、姓名和联系方式。
+
+## 安装为 Skill
+
+下载 [chinese-writing-director.zip](https://github.com/ZhiyankejiAI/zhiyan-writer/raw/refs/heads/main/chinese-writing-director.zip)。包里只有一层技能文件夹，入口是 `chinese-writing-director/SKILL.md`。GitHub 绿色按钮里的 Download ZIP 下载的是整个项目，不能直接当成这个技能包上传。
+
+| 使用环境 | 用法 |
+| --- | --- |
+| [Claude 自定义技能](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | 如果账号提供自定义技能上传，选择上面的技能 ZIP。 |
+| [Claude Code](https://code.claude.com/docs/en/skills) | 解压后把整份文件夹放在 `~/.claude/skills/`。 |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | 个人技能可放在 `~/.gemini/skills/`。 |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | 支持个人技能的客户端可放在 `~/.copilot/skills/`。 |
+| [Codex](https://developers.openai.com/codex/skills) | 已安装的可以继续用。新安装可把下面的指令发给 Codex。 |
+
+上面列的是各客户端文档中的导入方式。具体支持情况以你当前的客户端和账号为准，不能把同一条安装命令通用于所有 AI。使用共享的 `~/.agents/skills/` 时，其他兼容客户端也可能读到技能。
+
+```text
+请从 https://github.com/ZhiyankejiAI/zhiyan-writer 安装 chinese-writing-director 目录里的 Skill。已有同名版本的话，请先保留原版，替换前问我。
+```
+
+安装后新开一个 Codex 会话，用 `$chinese-writing-director` 调用。其他客户端按自己的方式启用技能。
 
 ## 对白怎么改
 
@@ -45,9 +68,9 @@ $chinese-writing-director 这段通知要发到读者群。写得自然些，日
 原稿里的“你喝不喝水”单独看没什么问题。放回这场戏里，“包往那头挪挪”已经让人听出爸爸也想歇一会儿了。
 
 <details>
-<summary>手动安装和更新</summary>
+<summary>Codex 源码安装和更新</summary>
 
-下载本仓库的 ZIP 并解压。将整个 `chinese-writing-director` 文件夹复制到个人技能目录 `~/.codex/skills/`，确认 `SKILL.md` 在 `~/.codex/skills/chinese-writing-director/` 下。设置过 `CODEX_HOME` 的用户请使用该目录下的 `skills`。遇到同名文件夹请先备份到技能目录外。
+下载[整个仓库的源码 ZIP](https://github.com/ZhiyankejiAI/zhiyan-writer/archive/refs/heads/main.zip) 并解压。将整个 `chinese-writing-director` 文件夹复制到个人技能目录 `~/.codex/skills/`，确认 `SKILL.md` 在 `~/.codex/skills/chinese-writing-director/` 下。设置过 `CODEX_HOME` 的用户请使用该目录下的 `skills`。遇到同名文件夹请先备份到技能目录外。
 
 也可以在仓库根目录运行安装脚本。脚本使用 Python 3.10 或更高版本的标准库。
 
@@ -71,21 +94,21 @@ python -B -X utf8 tools/install.py update
 **文案润色**　平常你会怎么说，可以接在原稿后面。口述时漏掉的细节，改稿会回到原文里核对。
 
 ```text
-$chinese-writing-director 帮我把下面这段话改得自然些。保留我平时说话的口气，
+帮我把下面这段话改得自然些。保留我平时说话的口气，
 别添经历和对白，只给成稿。
 ```
 
 **生活对白**　觉得哪两句特别别扭，就圈出那两句。需要保留的结尾也可以提前说。
 
 ```text
-$chinese-writing-director 姐弟俩在雨里忙着搬货，这几句话听着却像站在旁边商量。
+姐弟俩在雨里忙着搬货，这几句话听着却像站在旁边商量。
 帮我把这几轮对白重新写一下。动作能演出来，最后一句原样保留。
 ```
 
 **汇报和 PPT**　适合核对一句话有没有把计划写成结果，把人次写成人数。
 
 ```text
-$chinese-writing-director 下面这句话要放在项目汇报里。给我一行标题和两句正文，
+下面这句话要放在项目汇报里。给我一行标题和两句正文，
 把去年的记录和今年的计划分开。
 去年办了 8 场亲子共读，签到表合计 126 人次，今年计划办 12 场。
 ```
@@ -110,9 +133,10 @@ $chinese-writing-director 下面这句话要放在项目汇报里。给我一行
 
 ## 本地检查和测试
 
-日常写稿只需加载 Skill。随附的 Python 脚本可以单独使用，不需要第三方依赖。在仓库根目录运行以下命令。
+只使用通用指令或附件时无需安装 Python。随附的 Python 脚本可以单独使用，不需要第三方依赖。在仓库根目录运行以下命令。
 
 ```shell
+python -B -X utf8 build_portable.py --check
 python -B -X utf8 -m unittest discover -s tests -q
 python -B -X utf8 chinese-writing-director/scripts/run_eval.py check
 ```
