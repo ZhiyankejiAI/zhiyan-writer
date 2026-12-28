@@ -3,9 +3,9 @@ name: chinese-writing-director
 description: 用中文创作、编辑或评审成稿，处理去 AI 味、翻译腔、句子压缩、自然语感、正式方案与 PPT 标题、文化策划、短剧对白和视频口播。适用于明确要求中文写作、润色、文风匹配或文案策划的任务。普通中文问答、代码问题或只改文件格式时无需启用。
 ---
 
-# 智衍去AI味儿
+# Zhiyan Writer
 
-中文文案去AI味儿 Skill · Zhiyan Chinese Writing Director
+A Codex skill for natural Chinese writing.
 
 先确定谁在什么场合读这段话，读完要知道什么、做什么。把用户要求的交付物和修改尺度放在首位。有用的原句可以一字不动。
 
