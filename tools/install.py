@@ -1,4 +1,4 @@
-"""跨项目安装「智衍去AI味儿」中文写作 Skill。仅使用 Python 3.10+ 标准库。"""
+"""跨项目安装「Zhiyan Writer」中文写作 Skill。仅使用 Python 3.10+ 标准库。"""
 
 import argparse
 import hashlib
